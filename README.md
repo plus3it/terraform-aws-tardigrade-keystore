@@ -24,25 +24,24 @@ make mockstack/clean
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.2 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.0 |
 
 ## Resources
 
-| Name | Type |
-|------|------|
+No resources.
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_backend"></a> [backend](#input\_backend) | Specify backend type for the keystore of keys and values: ddb, s3, or ssm | `string` | n/a | yes |
 | <a name="input_keys_and_values"></a> [keys\_and\_values](#input\_keys\_and\_values) | Map of keys and values to manage in the keystore | `map(string)` | n/a | yes |
 | <a name="input_backend_ddb"></a> [backend\_ddb](#input\_backend\_ddb) | Configuration options for the ddb backend. Table must already exist, with Partition Key set to `Key`. Values will be added to the attribute `Value`. Required when `backend = "ddb"` | <pre>object({<br/>    # Name of the DynamoDB table for the keystore<br/>    table_name = string<br/>  })</pre> | `null` | no |
@@ -54,7 +53,7 @@ make mockstack/clean
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_ddb_items"></a> [ddb\_items](#output\_ddb\_items) | Map of ddb table item objects created by the keystore module |
 | <a name="output_s3_objects"></a> [s3\_objects](#output\_s3\_objects) | Map of S3 bucket objects created by the keystore module |
 | <a name="output_ssm_parameters"></a> [ssm\_parameters](#output\_ssm\_parameters) | Map of ssm parameter objects created by the keystore module |
